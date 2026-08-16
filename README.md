@@ -1,164 +1,123 @@
-# VisionX — Train Your Eyes. Unlock Your World.
+# letvler-eye
+> A client-side React + Vite TypeScript single-page application that provides a cinematic, scroll-driven landing and a gamified set of eye-training modules (speed reading referenced). The app uses GSAP for animations, Three.js for particle/3D backgrounds, audio via the Web Audio API, and Zustand for client persistence.
 
-A cinematic, scroll-driven storytelling website that takes users on a journey through eye science, then drops them into interactive eye training modules. The entire experience feels like a short film that becomes a gym — first you feel it, then you use it.
+## Overview
+letvler-eye (folder name VisionX in the supplied source) is a front-end SPA focused on a polished UX: a cinematic landing experience that leads into interactive modules and a dashboard with gamification (XP, streaks, ranks). The codebase is TypeScript + React (Vite) with Tailwind-based styles, reusable components, custom hooks, and a client-only persistent store.
 
-## 🎯 Features
+## What it does
+- Presents a scroll-driven cinematic landing (GSAP + ScrollTrigger) and a dashboard with module cards.
+- Tracks per-user progress (XP, streaks, module stats) in client-side persistent state (Zustand + persist).
+- Provides a Speed Reading module / hook (RSVP technique referenced) and utilities for Web Audio cues.
+- Renders animated/particle backgrounds (Three.js) and includes reusable UI components (GlowCard, dashboard UI).
+- Offers hooks and utilities such as useWPM, useLocalStorage, and an encapsulated audio engine.
 
-- **Cinematic Landing Page**: Scroll-driven storytelling with GSAP animations
-- **Interactive Dashboard**: Bento-grid layout with gamified progress tracking
-- **Speed Reading Module**: RSVP (Rapid Serial Visual Presentation) technique for training reading speed
-- **Gamification System**: XP, streaks, and visual ranks (Blurry Eye → Apex Vision)
-- **Dark Theme**: Neon accents with glassmorphism design
-- **Three.js Particle Fields**: Ambient 3D backgrounds
-- **Responsive Design**: Works on desktop, tablet, and mobile
+## Key capabilities
+- Cinematic scroll-driven landing using GSAP and ScrollTrigger.
+- Interactive dashboard with gamification: XP, streaks, ranks.
+- Speed Reading support (RSVP-style training referenced).
+- Client persistence via Zustand (localStorage).
+- Audio cues implemented with Web Audio API.
+- Three.js particle/3D backgrounds for ambient visuals.
+- Tailwind CSS plus custom global styles and animation utilities.
+- Utility helpers and hooks to simplify component logic.
 
-## 🚀 Getting Started
+## Technology
+Primary technologies (as observed in the repository and package.json):
+- React 18 (TypeScript)
+- Vite
+- Zustand (+ persist middleware)
+- GSAP (ScrollTrigger)
+- Three.js
+- Tailwind CSS
+- Lucide React (icons)
+- Web Audio API
+- TypeScript
+- ESLint (script present)
+- Node.js tooling (devDependencies)
 
-### Prerequisites
+## Repository structure
+Top-level files present:
+- README.md (this file)
+- index.html
+- package.json (scripts and dependencies)
+- package-lock.json
+- postcss.config.js
+- tailwind.config.js
+- tsconfig.json
+- tsconfig.node.json
+- vite.config.ts
+- src/ (source code)
 
-- Node.js (v18 or higher)
-- npm or yarn
+Observed src/ organization (high level):
+- src/components/ — landing, dashboard, modules, shared components
+- src/hooks/ — custom hooks (useAudio, useWPM, useLocalStorage, etc.)
+- src/store/ — Zustand store (note: one store file is truncated; see notes)
+- src/styles/ — globals.css, animations.css, design tokens
+- src/utils/ — helpers (cn, formatters)
+- src/router.tsx and route-aware components
 
-### Installation
+(For exact file listing, inspect the repo tree in your clone or on GitHub.)
 
-1. Install dependencies:
-```bash
-npm install
-```
+## Getting started
+The repository contains a package.json with development/build/lint scripts. The package.json defines these scripts:
+- dev: vite
+- build: tsc && vite build
+- preview: vite preview
+- lint: eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 0
 
-2. Start the development server:
-```bash
-npm run dev
-```
+Dependencies and devDependencies are declared in package.json (React, react-router-dom, zustand, gsap, three, tailwindcss, vite, TypeScript, ESLint, etc.). The repository does not contain an explicit step-by-step installation guide in the supplied evidence; consult package.json and top-level config files to run or inspect the project locally.
 
-3. Open your browser to `http://localhost:5174`
+To inspect how to start or build the app, open:
+- package.json (scripts & deps)
+- vite.config.ts
+- tsconfig.json
+- tailwind.config.js
+- postcss.config.js
 
-### Build for Production
+## Configuration
+Files that define build and runtime behavior (present in repository):
+- package.json — scripts, dependencies, devDependencies
+- vite.config.ts — Vite configuration (present)
+- tsconfig.json / tsconfig.node.json — TypeScript configuration
+- tailwind.config.js — Tailwind configuration
+- postcss.config.js — PostCSS configuration
+- src/styles/globals.css and animations.css — global styling
 
-```bash
-npm run build
-```
+No environment-variable configuration or server-side configuration is evident in the supplied manifests.
 
-## 🎨 Tech Stack
+## Development and quality notes
+Notable issues and current gaps discovered in the provided source:
+- A critical store implementation is truncated: src/store/useStore.ts ends mid-statement (the line "const { xp } = ge" indicates an incomplete/invalid file). This will break builds/runtime until completed.
+- Several module components referenced by routes (SpeedReading, FocusLock, etc.) are referenced but not present in the supplied dossier; router imports may fail unless placeholders are added or missing files restored.
+- No test files or test framework configuration are present in the supplied evidence.
+- No CI/CD configuration files were observed.
+- ESLint is invoked by a script in package.json, but no ESLint config file was included in the supplied evidence.
+- TypeScript build is invoked via "tsc" as part of the build script; the audit noted tsconfig may use "noEmit": true (verify in tsconfig.json).
 
-- **Framework**: React 18 + Vite
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS + Custom CSS
-- **Animations**: GSAP (with ScrollTrigger)
-- **3D**: Three.js
-- **State Management**: Zustand
-- **Routing**: React Router v6
-- **Icons**: Lucide React
-- **Audio**: Web Audio API
+Suggested near-term contributor tasks (based on repository evidence):
+- Complete and fix src/store/useStore.ts (implement calculateRank and fix the truncated line).
+- Verify router targets exist or add safe fallbacks / lazy placeholders for missing module components.
+- Add ESLint configuration if you plan to use the lint script.
+- Add a minimal test setup (Vitest/Jest) and smoke tests for landing/dashboard to catch regressions.
 
-## 📁 Project Structure
+## Safety and responsible use
+- Persisted state uses localStorage (via Zustand persist). Do not store sensitive data in the client-side persisted store; localStorage is not secure.
+- Web Audio API and window-dependent APIs are used without guarding for non-browser contexts in some hooks — add defensive checks if you plan to render or test outside a browser.
+- No Content Security Policy or server headers are present in the supplied static files; hosting should consider CSP and other headers as appropriate.
 
-```
-visionx/
-├── public/                 # Static assets
-├── src/
-│   ├── components/
-│   │   ├── landing/       # Landing page components
-│   │   ├── dashboard/     # Dashboard components
-│   │   ├── modules/       # Training modules
-│   │   │   └── SpeedReading/
-│   │   └── shared/        # Reusable components
-│   ├── hooks/             # Custom React hooks
-│   ├── store/             # Zustand state management
-│   ├── styles/            # Global styles
-│   └── utils/             # Utility functions
-├── index.html
-├── package.json
-├── tailwind.config.js
-└── vite.config.ts
-```
+## Contributing
+If you want to contribute, recommended places to start (evidence-based):
+- Fix the truncated store implementation at src/store/useStore.ts and add unit tests for rank/XP calculations.
+- Ensure route imports point to existing files or add placeholder components for missing modules referenced in src/router.tsx.
+- Add an ESLint configuration file to match the lint script and enable CI linting.
+- Introduce a basic test runner and write smoke tests for Landing and Dashboard.
+- Reduce or conditionally render heavy Three.js scenes (ParticleField defaults may be high) to improve performance on low-end devices.
 
-## 🎮 Keyboard Shortcuts (Speed Reading)
+Inspect the manifests and code to plan changes:
+- package.json for scripts/deps
+- vite.config.ts, tsconfig.json, tailwind.config.js for build/runtime behavior
+- src/store/useStore.ts for the known truncation point
+- src/router.tsx for missing route targets
 
-- **SPACE**: Pause/Resume session
-- **ESC**: End session
-- **Arrow Up**: Increase WPM by 10
-- **Arrow Down**: Decrease WPM by 10
-
-## 🏆 Gamification System
-
-### XP & Ranks
-
-- **Blurry Eye**: 0 - 500 XP
-- **Waking Eye**: 500 - 1,500 XP
-- **Sharp Eye**: 1,500 - 4,000 XP
-- **Focused Eye**: 4,000 - 10,000 XP
-- **Eagle Eye**: 10,000 - 25,000 XP
-- **Hawk Vision**: 25,000 - 60,000 XP
-- **Apex Vision**: 60,000+ XP
-
-### Earning XP
-
-- Complete a session: +50 XP
-- New personal best: +100 XP
-- Perfect session: +200 XP
-- Daily streak bonus: +25 XP × streak days
-
-## 📦 Modules
-
-### ✅ Speed Reading (Complete)
-- RSVP word flashing technique
-- Configurable WPM (60-1000)
-- Multiple content types
-- Session tracking
-
-### 🔒 Coming Soon
-- Focus Lock
-- Peripheral Expand
-- Color Sharp
-- Visual Memory
-- Eye Flex
-
-## 🎨 Design System
-
-### Colors
-
-- **Background**: #06060a (void black)
-- **Neon Cyan**: #00f5ff
-- **Neon Lime**: #b4ff00
-- **Neon Violet**: #9b00ff
-- **Neon Pink**: #ff006e
-- **Neon Amber**: #ffb800
-
-### Typography
-
-- **Display**: Syne (hero titles)
-- **UI/Labels**: DM Mono (technical elements)
-- **Body/Reading**: Instrument Serif (readable content)
-
-## 📝 Development Notes
-
-### TypeScript Errors
-You may see TypeScript errors in the IDE until you run `npm install`. This is expected as the dependencies haven't been installed yet.
-
-### Performance
-- GSAP animations use `will-change: transform` for GPU acceleration
-- Three.js scenes are cleaned up on component unmount
-- Particle count reduces on mobile devices
-
-## 🚧 Future Enhancements
-
-- [ ] Focus Lock module
-- [ ] Peripheral Expand module
-- [ ] Color Sharp module
-- [ ] Visual Memory module
-- [ ] Eye Flex module
-- [ ] Eye tracking via webcam
-- [ ] Multiplayer WPM races
-- [ ] Custom content upload
-- [ ] PWA support
-- [ ] Share card generation
-
-## 📄 License
-
-MIT
-
----
-
-Built with ❤️ using React, Vite, and GSAP.
-"# letvler-eye" 
+## License
+The repository's existing README (as supplied) declares the project license as MIT.
