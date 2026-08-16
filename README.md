@@ -1,5 +1,32 @@
-# letvler-eye
-> A client-side React + Vite TypeScript single-page application that provides a cinematic, scroll-driven landing and a gamified set of eye-training modules (speed reading referenced). The app uses GSAP for animations, Three.js for particle/3D backgrounds, audio via the Web Audio API, and Zustand for client persistence.
+<p align="center">
+  <img src="./.github/readme-assets/signal.gif" alt="Animated signal / product visual for letvler-eye" width="100%" />
+</p>
+
+<h1 align="center">letvler-eye</h1>
+
+<p align="center"><strong>A client-side React + Vite TypeScript single-page application that provides a cinematic, scroll-driven landing and a gamified set of eye-training modules (speed reading referenced). The app uses GSAP for animations, Three.js for particle/3D backgrounds, audio via the Web Audio API, and Zustand for client persistence.</strong></p>
+
+<p align="center"><code>REPO//SIGNAL</code> · <code>SIGNAL / PRODUCT</code> · <code>LOOPING README EXPERIENCE</code></p>
+
+## Live signal
+
+| Lens | Readout |
+| --- | --- |
+| Portfolio lane | **SIGNAL / PRODUCT** |
+| Code surface | **43** tracked files observed |
+| Primary materials | **React TSX, TypeScript, JSON, JavaScript** |
+| Verification | **0** test-related files observed |
+
+> A moving scan of the project surface. The animated frame above is a lightweight visual signature; the sections below remain the source of truth for implementation details.
+
+## Motion map
+
+`SIGNAL` → `SHAPE` → `RELEASE`
+
+Use the animated banner as the first signal, then move into the implementation dossier. The recommended next step is to verify the documented setup command against the repository scripts before extending the project.
+
+<details open>
+<summary><strong>Open the full project dossier</strong></summary>
 
 ## Overview
 letvler-eye (folder name VisionX in the supplied source) is a front-end SPA focused on a polished UX: a cinematic landing experience that leads into interactive modules and a dashboard with gamification (XP, streaks, ranks). The codebase is TypeScript + React (Vite) with Tailwind-based styles, reusable components, custom hooks, and a client-only persistent store.
@@ -121,3 +148,9 @@ Inspect the manifests and code to plan changes:
 
 ## License
 The repository's existing README (as supplied) declares the project license as MIT.
+
+</details>
+
+---
+
+<p align="center"><sub>README motion system · visual layer by RepoSignal · implementation details remain project-specific</sub></p>
