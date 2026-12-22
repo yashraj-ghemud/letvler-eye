@@ -6,8 +6,7 @@ Six small daily games for reading faster and noticing more, wrapped in a landing
 
 **[Start training →](https://yashraj-ghemud.github.io/letvler-eye/)**
 
-<img src=".github/readme-assets/screen.jpg" alt="Screenshot of VisionX" width="49%">
-<img src=".github/readme-assets/screen2.jpg" alt="Screenshot of VisionX" width="49%">
+<img src=".github/readme-assets/screen.jpg" alt="Screenshot of VisionX" width="48%"> <img src=".github/readme-assets/screen2.jpg" alt="Screenshot of VisionX" width="48%">
 
 - **Speed Reading** flashes one word at a time.
 - **Focus Lock** makes you hold on to one moving dot among many.
